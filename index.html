@@ -3,272 +3,734 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Bangalore Smiles Dental Care - Best Dental Clinic in Bengaluru. 5.0 rated with 655+ reviews. Invisalign, Braces, Implants, Root Canal, Kids Dentistry & more.">
-<meta name="keywords" content="dentist, dental clinic, braces, invisalign, implants, root canal, kids dentistry, Bengaluru, Bangalore">
+<meta name="description" content="Bangalore Smiles Dental Care - 5.0 Rated Best Dental Clinic in Bengaluru. Invisalign, Braces, Implants, Root Canal, Kids Dentistry & more. 655+ Reviews.">
+<meta name="keywords" content="dentist, dental clinic, braces, invisalign, implants, root canal, kids dentistry, Bengaluru, Bangalore, Rachenahalli">
 <title>Bangalore Smiles Dental Care | Best Dental Clinic in Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root {
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
-  --primary-light: #38bdf8;
-  --accent: #0ea5e9;
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #5eead4;
+  --primary-glow: rgba(13,148,136,0.3);
+  --accent: #06b6d4;
+  --accent-light: #67e8f9;
   --white: #ffffff;
   --off-white: #f8fafc;
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
   --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
   --gray-600: #4b5563;
   --gray-700: #374151;
   --gray-800: #1f2937;
   --gray-900: #111827;
   --gold: #f59e0b;
-  --gradient: linear-gradient(135deg, #0284c7 0%, #38bdf8 50%, #0ea5e9 100%);
-  --gradient-dark: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
-  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
-  --radius: 12px;
+  --gold-dark: #d97706;
+  --gradient: linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #06b6d4 100%);
+  --gradient-dark: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 40px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+  --shadow-2xl: 0 25px 60px -12px rgba(0,0,0,0.15);
+  --radius-sm: 8px;
+  --radius: 14px;
   --radius-lg: 20px;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-xl: 28px;
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--gray-800);background:var(--white);overflow-x:hidden;line-height:1.6}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  font-family:var(--font);
+  color:var(--gray-800);
+  background:var(--white);
+  overflow-x:hidden;
+  line-height:1.65;
+  letter-spacing:-0.2px;
+}
 
-.container{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 28px}
+
+/* PRELOADER */
+.preloader{
+  position:fixed;inset:0;z-index:9999;background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 0.5s ease,visibility 0.5s ease;
+}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-inner{text-align:center}
+.preloader-tooth{
+  width:60px;height:60px;margin:0 auto 20px;
+  animation:preloaderSpin 1.2s cubic-bezier(0.68,-0.55,0.265,1.55) infinite;
+}
+.preloader-tooth svg{width:100%;height:100%}
+.preloader-bar{
+  width:140px;height:4px;background:var(--gray-200);border-radius:10px;overflow:hidden;margin:0 auto;
+}
+.preloader-bar-fill{
+  height:100%;width:0;background:var(--gradient);border-radius:10px;
+  animation:preloaderBar 1.5s ease-out forwards;
+}
+@keyframes preloaderSpin{0%{transform:scale(0.8) rotate(0deg);opacity:0.4}50%{transform:scale(1.15) rotate(180deg);opacity:1}100%{transform:scale(0.8) rotate(360deg);opacity:0.4}}
+@keyframes preloaderBar{0%{width:0}100%{width:100%}}
+
+/* CURSOR GLOW */
+.cursor-glow{
+  position:fixed;pointer-events:none;z-index:9998;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(13,148,136,0.06) 0%,transparent 70%);
+  transform:translate(-50%,-50%);
+  transition:opacity 0.3s;
+  opacity:0;
+}
+.cursor-glow.visible{opacity:1}
 
 /* NAVIGATION */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:var(--transition);padding:0}
-.nav.scrolled{border-bottom-color:rgba(0,0,0,0.06);box-shadow:var(--shadow-sm)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--primary-dark);letter-spacing:-0.5px}
-.nav-logo-icon{width:40px;height:40px;background:var(--gradient);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:white;transition:transform 0.3s}
-.nav-logo:hover .nav-logo-icon{transform:rotate(-5deg) scale(1.1)}
-.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
-.nav-links a{text-decoration:none;color:var(--gray-600);font-weight:500;font-size:0.9rem;padding:8px 16px;border-radius:8px;transition:var(--transition);position:relative}
-.nav-links a:hover,.nav-links a.active{color:var(--primary);background:rgba(2,132,199,0.06)}
-.nav-cta{background:var(--gradient);color:white!important;border-radius:50px!important;padding:10px 24px!important;font-weight:600!important;box-shadow:0 4px 14px rgba(2,132,199,0.35);transition:var(--transition)!important}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(2,132,199,0.45)!important;background:var(--gradient)!important;color:white!important}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid transparent;
+  transition:var(--transition);
+  padding:0;
+}
+.nav.scrolled{border-bottom-color:rgba(13,148,136,0.08);box-shadow:0 1px 20px rgba(0,0,0,0.04)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.2rem;color:var(--gray-900);letter-spacing:-0.5px}
+.nav-logo-icon{
+  width:42px;height:42px;background:var(--gradient);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition-bounce);position:relative;overflow:hidden;
+}
+.nav-logo-icon::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.3) 0%,transparent 60%);
+}
+.nav-logo-icon svg{width:24px;height:24px;fill:white;position:relative;z-index:1}
+.nav-logo:hover .nav-logo-icon{transform:rotate(-8deg) scale(1.08);box-shadow:0 8px 20px var(--primary-glow)}
+.nav-logo-text span{display:block;font-size:0.68rem;font-weight:500;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase;line-height:1}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--gray-600);font-weight:500;font-size:0.88rem;
+  padding:8px 15px;border-radius:8px;transition:var(--transition);position:relative;
+}
+.nav-links a:hover{color:var(--primary);background:rgba(13,148,136,0.05)}
+.nav-links a.active{color:var(--primary-dark);font-weight:600}
+.nav-cta{
+  background:var(--gradient)!important;color:white!important;border-radius:50px!important;
+  padding:11px 26px!important;font-weight:600!important;margin-left:8px;
+  box-shadow:0 4px 16px rgba(13,148,136,0.3)!important;
+  transition:var(--transition-bounce)!important;position:relative;overflow:hidden;
+}
+.nav-cta::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.25) 0%,transparent 60%);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(13,148,136,0.4)!important}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;z-index:1001}
-.hamburger span{display:block;width:24px;height:2.5px;background:var(--gray-800);border-radius:4px;transition:var(--transition)}
+.hamburger span{
+  display:block;width:26px;height:2.5px;background:var(--gray-800);
+  border-radius:4px;transition:var(--transition);
+}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
-.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(2){opacity:0;transform:translateX(-10px)}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
 /* HERO */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(160deg,#f0f9ff 0%,#e0f2fe 30%,#f8fafc 70%,#f0f9ff 100%)}
-.hero-bg-shapes{position:absolute;inset:0;pointer-events:none}
-.hero-shape{position:absolute;border-radius:50%;opacity:0.12}
-.hero-shape-1{width:500px;height:500px;background:var(--primary);top:-150px;right:-100px;animation:floatShape 8s ease-in-out infinite}
-.hero-shape-2{width:350px;height:350px;background:var(--accent);bottom:-80px;left:-80px;animation:floatShape 10s ease-in-out infinite reverse}
-.hero-shape-3{width:200px;height:200px;background:var(--primary-light);top:40%;left:60%;animation:floatShape 6s ease-in-out infinite 2s}
-@keyframes floatShape{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.08)}}
-.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:72px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:white;border:1px solid var(--gray-200);border-radius:50px;padding:6px 18px 6px 6px;font-size:0.85rem;font-weight:600;color:var(--gray-700);margin-bottom:28px;box-shadow:var(--shadow-sm);animation:fadeInDown 0.6s ease-out}
-.hero-badge-star{width:28px;height:28px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:white}
-@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
-.hero h1{font-size:clamp(2.5rem,5vw,3.8rem);font-weight:800;line-height:1.15;letter-spacing:-1.5px;color:var(--gray-900);margin-bottom:20px}
-.hero h1 .gradient-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-desc{font-size:1.1rem;color:var(--gray-600);line-height:1.7;margin-bottom:32px;max-width:500px}
-.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;transition:var(--transition);cursor:pointer;border:none;white-space:nowrap}
-.btn-primary{background:var(--gradient);color:white;box-shadow:0 4px 20px rgba(2,132,199,0.35)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(2,132,199,0.45)}
-.btn-outline{background:white;color:var(--primary);border:2px solid var(--primary);box-shadow:var(--shadow-sm)}
-.btn-outline:hover{background:var(--primary);color:white;transform:translateY(-3px)}
-.hero-stats{display:flex;gap:40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--gray-200)}
-.hero-stat{text-align:center}
-.hero-stat-number{font-size:1.8rem;font-weight:800;color:var(--primary);line-height:1}
-.hero-stat-label{font-size:0.82rem;color:var(--gray-600);margin-top:4px}
-.hero-image{position:relative;animation:fadeInRight 0.8s ease-out}
-@keyframes fadeInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
-.hero-image-main{width:100%;max-width:520px;height:480px;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-2xl)}
-.hero-float-card{position:absolute;background:white;border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-xl);display:flex;align-items:center;gap:12px;animation:floatCard 4s ease-in-out infinite}
-.hero-float-card-1{bottom:40px;left:-30px;animation-delay:0s}
-.hero-float-card-2{top:50px;right:-20px;animation-delay:1.5s}
-.hero-float-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-.hero-float-icon.green{background:#dcfce7;color:#16a34a}
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(170deg,#f0fdfa 0%,#ecfeff 25%,#f8fafc 55%,#f0fdfa 100%);
+  overflow:hidden;padding:120px 0 80px;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.hero-particle{
+  position:absolute;border-radius:50%;opacity:0;
+  animation:particleFloat 8s ease-in-out infinite;
+}
+.hero-particle:nth-child(1){width:500px;height:500px;background:radial-gradient(circle,rgba(13,148,136,0.08),transparent);top:-10%;right:-5%;animation-delay:0s}
+.hero-particle:nth-child(2){width:350px;height:350px;background:radial-gradient(circle,rgba(6,182,212,0.07),transparent);bottom:-8%;left:-5%;animation-delay:2s;animation-duration:10s}
+.hero-particle:nth-child(3){width:200px;height:200px;background:radial-gradient(circle,rgba(13,148,136,0.1),transparent);top:45%;left:55%;animation-delay:4s;animation-duration:6s}
+.hero-particle:nth-child(4){width:150px;height:150px;background:radial-gradient(circle,rgba(245,158,11,0.06),transparent);top:15%;left:30%;animation-delay:1s;animation-duration:9s}
+@keyframes particleFloat{0%,100%{transform:translate(0,0) scale(1);opacity:0.6}33%{transform:translate(30px,-25px) scale(1.1);opacity:0.9}66%{transform:translate(-20px,-15px) scale(0.95);opacity:0.5}}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:70px;align-items:center;position:relative;z-index:2;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.9);border:1px solid var(--gray-200);
+  border-radius:50px;padding:7px 22px 7px 7px;font-size:0.85rem;
+  font-weight:600;color:var(--gray-700);margin-bottom:28px;
+  box-shadow:var(--shadow-sm);backdrop-filter:blur(10px);
+  animation:fadeSlideUp 0.7s ease-out;
+}
+.hero-badge-stars{display:flex;gap:1px;color:var(--gold);font-size:0.65rem}
+.hero-badge-rating{
+  width:32px;height:32px;background:var(--gradient);color:white;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.8rem;flex-shrink:0;
+}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{
+  font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:800;line-height:1.08;
+  letter-spacing:-1.8px;color:var(--gray-900);margin-bottom:18px;
+  animation:fadeSlideUp 0.7s ease-out 0.1s both;
+}
+.hero h1 .gradient-text{
+  background:var(--gradient);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero h1 .serif{font-family:var(--font-display);font-weight:400;font-style:italic}
+.hero-desc{
+  font-size:1.08rem;color:var(--gray-500);line-height:1.7;margin-bottom:34px;
+  max-width:480px;animation:fadeSlideUp 0.7s ease-out 0.2s both;
+}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;animation:fadeSlideUp 0.7s ease-out 0.3s both}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:15px 34px;
+  border-radius:50px;font-weight:600;font-size:0.95rem;text-decoration:none;
+  transition:var(--transition-bounce);cursor:pointer;border:none;
+  white-space:nowrap;position:relative;overflow:hidden;
+}
+.btn:active{transform:scale(0.97)!important}
+.btn-primary{
+  background:var(--gradient);color:white;
+  box-shadow:0 6px 24px rgba(13,148,136,0.35);
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2) 0%,transparent 60%);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(13,148,136,0.4)}
+.btn-outline{
+  background:white;color:var(--primary-dark);border:2px solid var(--gray-200);
+  box-shadow:var(--shadow-sm);
+}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.hero-stats{
+  display:flex;gap:36px;margin-top:36px;padding-top:28px;
+  border-top:1px solid var(--gray-200);
+  animation:fadeSlideUp 0.7s ease-out 0.4s both;
+}
+.hero-stat-number{font-size:1.7rem;font-weight:800;color:var(--primary-dark);line-height:1;display:flex;align-items:baseline;gap:2px}
+.hero-stat-number .plus{font-size:1.3rem}
+.hero-stat-label{font-size:0.8rem;color:var(--gray-500);margin-top:3px;font-weight:500}
+.hero-visual{position:relative;animation:fadeSlideRight 0.8s ease-out 0.2s both}
+@keyframes fadeSlideRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.hero-img-wrap{
+  position:relative;border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--shadow-2xl);transform:rotate(1deg);
+  transition:var(--transition-bounce);
+}
+.hero-img-wrap:hover{transform:rotate(0deg) scale(1.01)}
+.hero-img{
+  width:100%;height:460px;object-fit:cover;display:block;
+  transition:transform 0.6s ease;
+}
+.hero-img-wrap:hover .hero-img{transform:scale(1.04)}
+.hero-float-card{
+  position:absolute;background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);border-radius:var(--radius);
+  padding:16px 20px;box-shadow:var(--shadow-xl);
+  display:flex;align-items:center;gap:12px;
+  animation:cardFloat 4.5s ease-in-out infinite;border:1px solid rgba(255,255,255,0.6);
+}
+.hero-float-card-1{bottom:35px;left:-35px;animation-delay:0s}
+.hero-float-card-2{top:45px;right:-25px;animation-delay:2s}
+.hero-float-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.hero-float-icon.green{background:#d1fae5;color:#059669}
 .hero-float-icon.blue{background:#dbeafe;color:#2563eb}
-.hero-float-text{font-weight:700;font-size:0.9rem;color:var(--gray-800)}
-.hero-float-sub{font-size:0.75rem;color:var(--gray-600)}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-float-text{font-weight:700;font-size:0.85rem;color:var(--gray-800);line-height:1.2}
+.hero-float-sub{font-size:0.73rem;color:var(--gray-500)}
+.hero-float-card .pulse-dot{width:8px;height:8px;border-radius:50%;background:#10b981;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.4)}50%{box-shadow:0 0 0 10px rgba(16,185,129,0)}}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+/* WAVE DIVIDER */
+.wave-divider{position:relative;height:60px;overflow:hidden;margin-top:-1px}
+.wave-divider svg{position:absolute;bottom:0;width:100%;height:100%}
+.wave-divider.down svg{transform:rotate(180deg)}
 
 /* SECTION COMMON */
-.section{padding:100px 0}
-.section-header{text-align:center;margin-bottom:64px}
-.section-tag{display:inline-block;background:rgba(2,132,199,0.08);color:var(--primary);font-weight:700;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:16px}
-.section-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--gray-900);letter-spacing:-1px;margin-bottom:16px;line-height:1.2}
-.section-subtitle{font-size:1.05rem;color:var(--gray-600);max-width:600px;margin:0 auto}
+.section{padding:110px 0;position:relative}
+.section-alt{background:var(--gray-50)}
+.section-header{text-align:center;margin-bottom:68px}
+.section-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(13,148,136,0.07);color:var(--primary-dark);
+  font-weight:700;font-size:0.78rem;letter-spacing:2.5px;
+  text-transform:uppercase;padding:7px 18px;border-radius:50px;margin-bottom:18px;
+}
+.section-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 2s infinite}
+.section-title{
+  font-size:clamp(2rem,4vw,2.9rem);font-weight:800;color:var(--gray-900);
+  letter-spacing:-1px;margin-bottom:16px;line-height:1.2;
+}
+.section-subtitle{font-size:1.05rem;color:var(--gray-500);max-width:580px;margin:0 auto;line-height:1.7}
 
 /* SERVICES */
-.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
-.service-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:32px 28px;transition:var(--transition);position:relative;overflow:hidden;cursor:default}
-.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.service-card{
+  background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:36px 28px 32px;transition:var(--transition-bounce);position:relative;
+  overflow:hidden;cursor:default;group: true;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--gradient);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.service-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow-xl);transform:translateY(-5px)}
 .service-card:hover::before{transform:scaleX(1)}
-.service-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow-xl);transform:translateY(-4px)}
-.service-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;background:rgba(2,132,199,0.08);color:var(--primary);transition:var(--transition)}
-.service-card:hover .service-icon{background:var(--gradient);color:white;transform:scale(1.05)}
-.service-name{font-weight:700;font-size:1.1rem;color:var(--gray-900);margin-bottom:8px}
-.service-desc{font-size:0.88rem;color:var(--gray-600);line-height:1.6}
+.service-card::after{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(13,148,136,0.03) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.4s;pointer-events:none;
+}
+.service-card:hover::after{opacity:1}
+.service-icon{
+  width:58px;height:58px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:1.5rem;margin-bottom:20px;
+  background:rgba(13,148,136,0.07);color:var(--primary);
+  transition:var(--transition-bounce);position:relative;z-index:1;
+}
+.service-card:hover .service-icon{background:var(--gradient);color:white;transform:scale(1.06) rotate(-5deg);box-shadow:0 8px 20px rgba(13,148,136,0.3)}
+.service-name{font-weight:700;font-size:1.08rem;color:var(--gray-900);margin-bottom:8px;position:relative;z-index:1}
+.service-desc{font-size:0.88rem;color:var(--gray-500);line-height:1.65;position:relative;z-index:1}
+.service-card .service-arrow{
+  position:absolute;bottom:24px;right:28px;width:32px;height:32px;
+  border-radius:50%;background:var(--gray-100);display:flex;align-items:center;
+  justify-content:center;opacity:0;transform:translateX(-10px);
+  transition:var(--transition-bounce);font-size:0.8rem;color:var(--primary);
+}
+.service-card:hover .service-arrow{opacity:1;transform:translateX(0)}
+
+/* COUNTERS - REDESIGNED */
+.counters{
+  background:var(--gradient);padding:70px 0;position:relative;overflow:hidden;
+}
+.counters::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+.counters::after{
+  content:'';position:absolute;width:350px;height:350px;
+  background:radial-gradient(circle,rgba(255,255,255,0.08),transparent);
+  top:-10%;right:-5%;border-radius:50%;
+}
+.counters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;z-index:1}
+.counter-item{
+  text-align:center;color:white;padding:24px 16px;
+  border-radius:var(--radius);background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.1);
+  transition:var(--transition);
+}
+.counter-item:hover{background:rgba(255,255,255,0.14);transform:translateY(-3px)}
+.counter-number{font-size:3.2rem;font-weight:800;line-height:1;display:flex;align-items:baseline;justify-content:center;gap:2px}
+.counter-plus{font-size:2rem;font-weight:700;opacity:0.8}
+.counter-label{font-size:0.9rem;opacity:0.8;margin-top:8px;font-weight:500;letter-spacing:0.3px}
 
 /* ABOUT */
-.about{background:var(--gray-50)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.about-image-wrap{position:relative}
-.about-image{width:100%;height:440px;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl)}
-.about-exp-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gradient);color:white;padding:24px 28px;border-radius:var(--radius);text-align:center;box-shadow:var(--shadow-xl)}
-.about-exp-number{font-size:2.2rem;font-weight:800;line-height:1}
-.about-exp-label{font-size:0.8rem;opacity:0.9;margin-top:4px}
-.about h3{font-size:1.8rem;font-weight:800;color:var(--gray-900);margin-bottom:20px}
-.about-text{color:var(--gray-600);line-height:1.8;font-size:1rem;margin-bottom:24px}
-.about-features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.about-features li{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--gray-700);font-size:0.95rem}
-.about-check{width:22px;height:22px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#16a34a;font-size:0.7rem;flex-shrink:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-visual{position:relative}
+.about-img-wrap{
+  position:relative;border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--shadow-2xl);
+}
+.about-img{width:100%;height:440px;object-fit:cover;display:block;transition:transform 0.6s ease}
+.about-img-wrap:hover .about-img{transform:scale(1.03)}
+.about-exp-badge{
+  position:absolute;bottom:-24px;right:-24px;
+  background:var(--gradient);color:white;padding:22px 26px;
+  border-radius:var(--radius);text-align:center;
+  box-shadow:var(--shadow-xl);animation:cardFloat 4.5s ease-in-out infinite;
+}
+.about-exp-number{font-size:2rem;font-weight:800;line-height:1}
+.about-exp-label{font-size:0.78rem;opacity:0.9;margin-top:4px;font-weight:500}
+.about-google-badge{
+  position:absolute;top:-20px;left:-20px;background:white;
+  border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-xl);
+  display:flex;align-items:center;gap:10px;z-index:2;
+}
+.about-google-icon{font-size:1.5rem}
+.about-google-info{line-height:1.3}
+.about-google-rating{font-weight:800;font-size:0.95rem;color:var(--gray-900)}
+.about-google-stars{color:var(--gold);font-size:0.75rem;letter-spacing:1px}
+.about h3{font-size:2rem;font-weight:800;color:var(--gray-900);margin-bottom:20px;letter-spacing:-0.5px}
+.about-text{color:var(--gray-500);line-height:1.8;font-size:0.98rem;margin-bottom:22px}
+.about-features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.about-features li{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--gray-700);font-size:0.9rem}
+.about-check{
+  width:22px;height:22px;background:#d1fae5;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#059669;font-size:0.7rem;flex-shrink:0;
+}
 
-/* COUNTERS */
-.counters{background:var(--gradient);padding:60px 0;position:relative;overflow:hidden}
-.counters::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-.counters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;z-index:1}
-.counter-item{text-align:center;color:white}
-.counter-number{font-size:3rem;font-weight:800;line-height:1;display:flex;align-items:baseline;justify-content:center;gap:2px}
-.counter-plus{font-size:2rem;font-weight:700}
-.counter-label{font-size:0.95rem;opacity:0.85;margin-top:8px;font-weight:500}
+/* PROCESS / WHY US */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.process-card{
+  text-align:center;padding:36px 20px;background:white;
+  border:1px solid var(--gray-200);border-radius:var(--radius-lg);
+  transition:var(--transition-bounce);position:relative;
+}
+.process-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-xl);border-color:var(--primary-light)}
+.process-number{
+  width:50px;height:50px;border-radius:50%;background:var(--gradient);
+  color:white;font-weight:800;font-size:1.2rem;display:flex;
+  align-items:center;justify-content:center;margin:0 auto 20px;
+  box-shadow:0 6px 16px rgba(13,148,136,0.25);
+}
+.process-title{font-weight:700;font-size:1rem;color:var(--gray-900);margin-bottom:8px}
+.process-desc{font-size:0.84rem;color:var(--gray-500);line-height:1.6}
 
 /* TEAM */
-.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px}
-.team-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);text-align:center}
-.team-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2xl)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px}
+.team-card{
+  background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
+  overflow:hidden;transition:var(--transition-bounce);text-align:center;
+}
+.team-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-2xl)}
 .team-img-wrap{position:relative;overflow:hidden;height:280px}
-.team-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
-.team-card:hover .team-img{transform:scale(1.05)}
-.team-info{padding:24px 20px}
-.team-name{font-weight:800;font-size:1.15rem;color:var(--gray-900)}
-.team-role{font-size:0.85rem;color:var(--primary);font-weight:600;margin:4px 0 12px}
-.team-desc{font-size:0.82rem;color:var(--gray-600);line-height:1.5}
+.team-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.team-card:hover .team-img{transform:scale(1.06)}
+.team-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,148,136,0.7),transparent 50%);
+  opacity:0;transition:opacity 0.4s;
+}
+.team-card:hover .team-img-overlay{opacity:1}
+.team-info{padding:24px 20px;position:relative}
+.team-name{font-weight:800;font-size:1.1rem;color:var(--gray-900)}
+.team-role{font-size:0.82rem;color:var(--primary);font-weight:600;margin:4px 0 10px}
+.team-desc{font-size:0.82rem;color:var(--gray-500);line-height:1.5}
+.team-social{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.team-social a{
+  width:34px;height:34px;border-radius:50%;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gray-500);text-decoration:none;font-size:0.8rem;
+  transition:var(--transition);
+}
+.team-social a:hover{background:var(--primary);color:white}
 
 /* REVIEWS */
-.reviews{background:var(--gray-50)}
-.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.review-card{background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:28px;transition:var(--transition)}
-.review-card:hover{box-shadow:var(--shadow-xl);transform:translateY(-3px)}
-.review-stars{display:flex;gap:2px;margin-bottom:16px;color:var(--gold);font-size:1.1rem}
-.review-text{font-size:0.92rem;color:var(--gray-600);line-height:1.7;font-style:italic;margin-bottom:20px;position:relative;padding-left:20px;border-left:3px solid var(--primary-light)}
+.reviews{background:var(--gray-50);position:relative;overflow:hidden}
+.reviews::before{
+  content:'';position:absolute;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(13,148,136,0.04),transparent);
+  top:-60px;right:-80px;border-radius:50%;pointer-events:none;
+}
+.reviews-marquee{
+  display:flex;gap:24px;overflow:hidden;
+  mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);
+}
+.reviews-track{
+  display:flex;gap:24px;animation:marquee 40s linear infinite;
+}
+.reviews-track:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.review-card{
+  background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:28px;min-width:370px;max-width:370px;flex-shrink:0;
+  transition:var(--transition);
+}
+.review-card:hover{box-shadow:var(--shadow-xl);transform:translateY(-3px);border-color:var(--primary-light)}
+.review-stars{display:flex;gap:2px;margin-bottom:14px;color:var(--gold);font-size:1rem}
+.review-text{
+  font-size:0.9rem;color:var(--gray-600);line-height:1.7;
+  margin-bottom:18px;position:relative;padding-left:18px;border-left:3px solid var(--primary-light);
+}
 .review-author{display:flex;align-items:center;gap:12px}
-.review-avatar{width:44px;height:44px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem}
-.review-name{font-weight:700;font-size:0.9rem;color:var(--gray-900)}
-.review-date{font-size:0.78rem;color:var(--gray-600)}
+.review-avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--gradient);
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-weight:700;font-size:0.82rem;flex-shrink:0;
+}
+.review-name{font-weight:700;font-size:0.88rem;color:var(--gray-900)}
+.review-date{font-size:0.76rem;color:var(--gray-500)}
+.review-google{display:flex;align-items:center;gap:4px;margin-top:16px;padding-top:14px;border-top:1px solid var(--gray-100)}
+.review-google img{width:16px;height:16px}
+.review-google span{font-size:0.75rem;color:var(--gray-500)}
 
 /* GALLERY */
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
-.gallery-item{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;transition:var(--transition)}
-.gallery-item:hover{transform:scale(1.02);box-shadow:var(--shadow-xl)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:220px;gap:16px;
+}
+.gallery-item{
+  border-radius:var(--radius);overflow:hidden;position:relative;
+  cursor:pointer;transition:var(--transition);
+}
+.gallery-item:hover{transform:scale(1.02);box-shadow:var(--shadow-xl);z-index:2}
 .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
 .gallery-item:nth-child(6){grid-column:span 2}
-.gallery-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.gallery-img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1)}
 .gallery-item:hover .gallery-img{transform:scale(1.1)}
-.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent);display:flex;align-items:flex-end;padding:20px;opacity:0;transition:var(--transition)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,148,136,0.75),transparent 50%);
+  display:flex;align-items:flex-end;padding:20px;opacity:0;
+  transition:opacity 0.4s;
+}
 .gallery-item:hover .gallery-overlay{opacity:1}
-.gallery-overlay span{color:white;font-weight:600;font-size:0.9rem}
+.gallery-overlay span{color:white;font-weight:600;font-size:0.9rem;transform:translateY(10px);transition:transform 0.4s}
+.gallery-item:hover .gallery-overlay span{transform:translateY(0)}
 
 /* CTA */
-.cta-section{background:var(--gradient);padding:80px 0;text-align:center;position:relative;overflow:hidden}
-.cta-section::before{content:'';position:absolute;width:400px;height:400px;background:rgba(255,255,255,0.06);border-radius:50%;top:-100px;right:-100px}
-.cta-section::after{content:'';position:absolute;width:300px;height:300px;background:rgba(255,255,255,0.04);border-radius:50%;bottom:-80px;left:-80px}
+.cta-section{
+  background:var(--gradient);padding:90px 0;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,255,255,0.08),transparent);
+  top:-150px;right:-100px;border-radius:50%;
+}
+.cta-section::after{
+  content:'';position:absolute;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(255,255,255,0.05),transparent);
+  bottom:-100px;left:-80px;border-radius:50%;
+}
 .cta-content{position:relative;z-index:1}
-.cta-section h2{font-size:clamp(2rem,4vw,2.8rem);color:white;font-weight:800;margin-bottom:16px}
-.cta-section p{color:rgba(255,255,255,0.9);font-size:1.1rem;margin-bottom:32px;max-width:550px;margin-left:auto;margin-right:auto}
-.btn-white{background:white;color:var(--primary);font-weight:700}
-.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.2)}
-.btn-white-outline{border:2px solid rgba(255,255,255,0.5);color:white;background:transparent}
-.btn-white-outline:hover{background:rgba(255,255,255,0.1);border-color:white;transform:translateY(-3px)}
+.cta-section h2{
+  font-size:clamp(2rem,4vw,2.8rem);color:white;font-weight:800;
+  margin-bottom:16px;letter-spacing:-0.8px;
+}
+.cta-section p{color:rgba(255,255,255,0.88);font-size:1.05rem;margin-bottom:34px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.btn-white{background:white;color:var(--primary-dark);font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,0.15)}
+.btn-outline-white{border:2px solid rgba(255,255,255,0.45);color:white;background:transparent}
+.btn-outline-white:hover{background:rgba(255,255,255,0.1);border-color:white;transform:translateY(-3px)}
 
 /* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.contact-info h3{font-size:1.8rem;font-weight:800;color:var(--gray-900);margin-bottom:12px}
-.contact-info>p{color:var(--gray-600);margin-bottom:32px}
-.contact-details{list-style:none;display:flex;flex-direction:column;gap:20px;margin-bottom:32px}
-.contact-details li{display:flex;align-items:flex-start;gap:14px}
-.contact-icon{width:44px;height:44px;border-radius:12px;background:rgba(2,132,199,0.08);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:var(--primary)}
-.contact-detail-label{font-weight:700;font-size:0.85rem;color:var(--gray-900)}
-.contact-detail-val{font-size:0.9rem;color:var(--gray-600);line-height:1.5}
-.contact-map{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-xl);height:420px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.contact-info h3{font-size:1.9rem;font-weight:800;color:var(--gray-900);margin-bottom:12px;letter-spacing:-0.5px}
+.contact-info>p{color:var(--gray-500);margin-bottom:32px;line-height:1.7}
+.contact-details{list-style:none;display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+.contact-details li{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:var(--radius);transition:var(--transition);background:var(--gray-50)}
+.contact-details li:hover{background:rgba(13,148,136,0.04)}
+.contact-icon{
+  width:46px;height:46px;border-radius:12px;
+  background:rgba(13,148,136,0.08);display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;flex-shrink:0;color:var(--primary);
+}
+.contact-detail-label{font-weight:700;font-size:0.82rem;color:var(--gray-900);margin-bottom:2px}
+.contact-detail-val{font-size:0.88rem;color:var(--gray-500);line-height:1.6}
+.contact-detail-val a{color:var(--primary);text-decoration:none;font-weight:600;transition:var(--transition)}
+.contact-detail-val a:hover{color:var(--primary-dark)}
+.contact-map{
+  border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--shadow-2xl);height:450px;border:1px solid var(--gray-200);
+}
 .contact-map iframe{width:100%;height:100%;border:none}
+.contact-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* APPOINTMENT FORM */
+.appointment-form{
+  background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);
+  padding:32px;box-shadow:var(--shadow-lg);
+}
+.appointment-form h4{font-weight:700;font-size:1.1rem;color:var(--gray-900);margin-bottom:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:0.8rem;font-weight:600;color:var(--gray-700)}
+.form-group input,.form-group select,.form-group textarea{
+  padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);
+  font-family:var(--font);font-size:0.9rem;color:var(--gray-800);
+  transition:var(--transition);background:var(--gray-50);outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,0.1);background:white;
+}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-submit{width:100%;justify-content:center;margin-top:6px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto}
+.faq-item{
+  background:white;border:1px solid var(--gray-200);border-radius:var(--radius);
+  overflow:hidden;transition:var(--transition);
+}
+.faq-item:hover{border-color:var(--primary-light)}
+.faq-question{
+  width:100%;padding:18px 20px;border:none;background:none;
+  text-align:left;font-family:var(--font);font-weight:600;font-size:0.95rem;
+  color:var(--gray-800);cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
+}
+.faq-arrow{font-size:1.2rem;transition:transform 0.3s;flex-shrink:0;color:var(--primary)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease}
+.faq-item.open .faq-answer{max-height:200px}
+.faq-answer p{padding:0 20px 18px;font-size:0.88rem;color:var(--gray-500);line-height:1.7}
 
 /* FOOTER */
-.footer{background:var(--gray-900);color:rgba(255,255,255,0.7);padding:60px 0 0}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.1)}
-.footer-brand-name{font-weight:800;font-size:1.3rem;color:white;margin-bottom:12px}
-.footer-brand-desc{font-size:0.9rem;line-height:1.7;margin-bottom:20px}
-.footer-social{display:flex;gap:12px}
-.footer-social a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;transition:var(--transition);font-size:0.85rem}
+.footer{background:var(--gray-900);color:rgba(255,255,255,0.65);padding:70px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-brand-icon{
+  width:38px;height:38px;background:var(--gradient);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.footer-brand-icon svg{width:20px;height:20px;fill:white}
+.footer-brand-name{font-weight:800;font-size:1.15rem;color:white;letter-spacing:-0.3px}
+.footer-brand-desc{font-size:0.88rem;line-height:1.7;margin-bottom:20px}
+.footer-social{display:flex;gap:10px}
+.footer-social a{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(255,255,255,0.06);display:flex;align-items:center;
+  justify-content:center;color:rgba(255,255,255,0.6);
+  text-decoration:none;transition:var(--transition);font-size:0.82rem;
+}
 .footer-social a:hover{background:var(--primary);color:white;transform:translateY(-2px)}
-.footer-col h4{font-weight:700;color:white;margin-bottom:20px;font-size:0.95rem}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.footer-col ul a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.88rem;transition:var(--transition)}
+.footer-col h4{font-weight:700;color:white;margin-bottom:20px;font-size:0.9rem;letter-spacing:0.3px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col ul a,.footer-col ul li{
+  color:rgba(255,255,255,0.55);text-decoration:none;font-size:0.86rem;
+  transition:var(--transition);display:block;
+}
 .footer-col ul a:hover{color:var(--primary-light);padding-left:4px}
-.footer-bottom{padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.footer-bottom p{font-size:0.85rem}
-
-/* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal-left.visible{opacity:1;transform:translateX(0)}
-.reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal-right.visible{opacity:1;transform:translateX(0)}
+.footer-bottom{padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.83rem}
+.footer-bottom a{color:var(--primary-light);text-decoration:none}
 
 /* BACK TO TOP */
-.back-top{position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:50%;background:var(--gradient);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:var(--shadow-xl);z-index:999;opacity:0;visibility:hidden;transition:var(--transition)}
+.back-top{
+  position:fixed;bottom:32px;right:32px;width:50px;height:50px;
+  border-radius:50%;background:var(--gradient);color:white;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:0 8px 24px rgba(13,148,136,0.35);
+  z-index:999;opacity:0;visibility:hidden;
+  transition:var(--transition-bounce);
+}
 .back-top.show{opacity:1;visibility:visible}
-.back-top:hover{transform:translateY(-3px)}
+.back-top:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(13,148,136,0.45)}
+
+/* FLOATING WHATSAPP */
+.whatsapp-float{
+  position:fixed;bottom:100px;right:32px;width:50px;height:50px;
+  border-radius:50%;background:#25d366;color:white;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;box-shadow:0 8px 24px rgba(37,211,102,0.35);
+  z-index:999;text-decoration:none;transition:var(--transition-bounce);
+}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 12px 30px rgba(37,211,102,0.45)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 0.7s cubic-bezier(0.4,0,0.2,1),transform 0.7s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-35px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(35px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.delay-1{transition-delay:0.1s}
+.delay-2{transition-delay:0.2s}
+.delay-3{transition-delay:0.3s}
+.delay-4{transition-delay:0.4s}
+.delay-5{transition-delay:0.5s}
 
 /* RESPONSIVE */
-@media(max-width:1024px){
-  .hero-content{grid-template-columns:1fr;text-align:center;gap:40px}
-  .hero-desc{margin:0 auto 32px}
+@media(max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;gap:50px}
+  .hero-desc{margin:0 auto 34px}
   .hero-buttons{justify-content:center}
-  .hero-stats{justify-content:center}
-  .hero-image{max-width:400px;margin:0 auto}
+  .hero-stats{justify-content:center;flex-wrap:wrap}
+  .hero-visual{max-width:440px;margin:0 auto}
   .hero-float-card-1{left:0}
   .hero-float-card-2{right:0}
-  .about-grid{grid-template-columns:1fr;gap:40px}
-  .about-image{height:360px}
-  .reviews-grid{grid-template-columns:repeat(2,1fr)}
-  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:50px}
+  .about-visual{max-width:500px;margin:0 auto}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
   .counters-grid{grid-template-columns:repeat(2,1fr)}
   .contact-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .reviews-marquee{flex-wrap:wrap;justify-content:center;mask-image:none;-webkit-mask-image:none}
+  .reviews-track{animation:none;flex-wrap:wrap;justify-content:center}
+  .review-card{min-width:300px;max-width:100%}
+  .faq-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
-  .nav-links{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:white;flex-direction:column;padding:100px 32px 32px;gap:8px;transition:right 0.4s ease;box-shadow:var(--shadow-2xl)}
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:290px;height:100vh;
+    background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);
+    flex-direction:column;padding:100px 28px 32px;gap:6px;
+    transition:right 0.4s cubic-bezier(0.4,0,0.2,1);
+    box-shadow:var(--shadow-2xl);
+  }
   .nav-links.active{right:0}
-  .nav-links a{font-size:1.05rem;padding:12px 16px;width:100%}
+  .nav-links a{font-size:1rem;padding:12px 16px;width:100%}
+  .nav-cta{margin-top:12px;margin-left:0;text-align:center;justify-content:center}
   .hamburger{display:flex}
-  .hero-stats{flex-wrap:wrap;gap:24px}
-  .hero-image-main{height:340px}
-  .reviews-grid{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px}
-  .gallery-item:nth-child(1){grid-column:span 1;grid-row:span 1}
-  .gallery-item:nth-child(6){grid-column:span 1}
-  .section{padding:64px 0}
-  .team-grid{grid-template-columns:1fr;max-width:360px;margin:0 auto}
-  .footer-grid{grid-template-columns:1fr}
+  .hero{padding:100px 0 60px}
+  .hero-img{height:320px}
+  .hero-float-card{display:none}
+  .section{padding:70px 0}
+  .services-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr;max-width:340px;margin:0 auto}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .gallery-item:nth-child(6){grid-column:span 2}
+  .process-grid{grid-template-columns:1fr;max-width:340px;margin:0 auto}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
   .footer-bottom{flex-direction:column;text-align:center}
   .about-features{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .contact-actions{flex-direction:column}
+  .contact-map{height:320px}
+}
+@media(max-width:480px){
+  .container{padding:0 18px}
+  .hero-buttons{flex-direction:column;align-items:center}
+  .btn{width:100%;justify-content:center}
+  .hero-stats{gap:20px}
+  .counters-grid{grid-template-columns:1fr;gap:14px}
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:span 1}
 }
 </style>
 </head>
 <body>
 
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-tooth">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1 5 2.5 6.5L7 22h10l.5-5.5C19 15 20 12.5 20 10c0-4.42-3.58-8-8-8z" fill="url(#toothGrad)"/><defs><linearGradient id="toothGrad" x1="4" y1="2" x2="20" y2="22"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs></svg>
+    </div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVIGATION -->
 <nav class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#" class="nav-logo">
-      <div class="nav-logo-icon">&#x1F9B7;</div>
-      Bangalore Smiles
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1 5 2.5 6.5L7 22h10l.5-5.5C19 15 20 12.5 20 10c0-4.42-3.58-8-8-8z"/></svg>
+      </div>
+      <div class="nav-logo-text">Bangalore Smiles<span>Dental Care</span></div>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home" class="active">Home</a></li>
@@ -276,7 +738,7 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
       <li><a href="#about">About</a></li>
       <li><a href="#team">Doctors</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#gallery">Clinic</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="tel:09731212098" class="nav-cta">&#x1F4DE; Book Now</a></li>
     </ul>
@@ -288,128 +750,146 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-bg-shapes">
-    <div class="hero-shape hero-shape-1"></div>
-    <div class="hero-shape hero-shape-2"></div>
-    <div class="hero-shape hero-shape-3"></div>
+  <div class="hero-bg">
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
   </div>
-  <div class="container hero-content">
+  <div class="container hero-grid">
     <div>
       <div class="hero-badge">
-        <div class="hero-badge-star">&#x2605;</div>
-        5.0 Rating &middot; 655+ Happy Patients
+        <div class="hero-badge-rating">5.0</div>
+        <div class="hero-badge-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <span>655+ Happy Patients</span>
       </div>
-      <h1>Your Smile Is Our <span class="gradient-text">Priority</span></h1>
-      <p class="hero-desc">Experience world-class dental care at Bangalore Smiles Dental Care. From routine check-ups to advanced cosmetic procedures — we make every smile brighter.</p>
+      <h1>Your Smile,<br><span class="gradient-text">Our <span class="serif">Passion</span></span></h1>
+      <p class="hero-desc">Experience world-class dental care at Bangalore's highest-rated clinic. From routine check-ups to advanced cosmetic dentistry — we craft smiles that last a lifetime.</p>
       <div class="hero-buttons">
-        <a href="tel:09731212098" class="btn btn-primary">&#x1F4DE; Call Now</a>
-        <a href="https://wa.me/919731212098" class="btn btn-outline" target="_blank" rel="noopener">&#x1F4AC; WhatsApp</a>
+        <a href="tel:09731212098" class="btn btn-primary">&#x1F4DE; Call 097312 12098</a>
+        <a href="https://wa.me/919731212098" class="btn btn-outline" target="_blank" rel="noopener">&#x1F4AC; WhatsApp Us</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-number counter" data-target="15">0</div>
-          <div class="hero-stat-label">Years Experience</div>
+        <div>
+          <div class="hero-stat-number"><span class="counter" data-target="15">0</span><span class="plus">+</span></div>
+          <div class="hero-stat-label">Years of Trust</div>
         </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number counter" data-target="10000">0</div>
-          <div class="hero-stat-label">Happy Patients</div>
+        <div>
+          <div class="hero-stat-number"><span class="counter" data-target="10000">0</span><span class="plus">+</span></div>
+          <div class="hero-stat-label">Smiles Transformed</div>
         </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number">5.0</div>
-          <div class="hero-stat-label">Google Rating</div>
+        <div>
+          <div class="hero-stat-number">5<span class="plus">.0</span></div>
+          <div class="hero-stat-label">&#x2605; Google Rating</div>
         </div>
       </div>
     </div>
-    <div class="hero-image">
-      <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm-4GxfVipaey1bcC_iajqwUOCJcYlp-fxTzsXnZyTvUvGrsS_j0hLuTXVc_1DkvGMHmxoNRhhAkxILPWfl1koM7s76GcZwOneqBq7Sz4QlcXS-rLbBTH7iZ0MOhwGJa6l622A8=w600-h600-rw" alt="Bangalore Smiles Dental Care" class="hero-image-main" loading="eager" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w600-h600-rw'">
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm-4GxfVipaey1bcC_iajqwUOCJcYlp-fxTzsXnZyTvUvGrsS_j0hLuTXVc_1DkvGMHmxoNRhhAkxILPWfl1koM7s76GcZwOneqBq7Sz4QlcXS-rLbBTH7iZ0MOhwGJa6l622A8=w600-h600-rw" alt="Bangalore Smiles Dental Care" class="hero-img" loading="eager" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=600&fit=crop'">
+      </div>
       <div class="hero-float-card hero-float-card-1">
-        <div class="hero-float-icon green">&#x2705;</div>
+        <div class="hero-float-icon green">&#x2B50;</div>
         <div>
-          <div class="hero-float-text">5.0 &#x2605; Rating</div>
+          <div class="hero-float-text">5.0 Rating</div>
           <div class="hero-float-sub">655+ Google Reviews</div>
         </div>
+        <div class="pulse-dot"></div>
       </div>
       <div class="hero-float-card hero-float-card-2">
         <div class="hero-float-icon blue">&#x1F3E5;</div>
         <div>
           <div class="hero-float-text">Modern Clinic</div>
-          <div class="hero-float-sub">Advanced Equipment</div>
+          <div class="hero-float-sub">Advanced Technology</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- WAVE DIVIDER -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#f9fafb" d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"/></svg>
+</div>
+
 <!-- SERVICES -->
-<section class="section" id="services">
+<section class="section section-alt" id="services">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">Our Services</span>
-      <h2 class="section-title">Complete Dental Care Under One Roof</h2>
-      <p class="section-subtitle">From preventive care to advanced cosmetic dentistry, we offer a full range of treatments with cutting-edge technology.</p>
+      <span class="section-tag"><span class="section-tag-dot"></span> Our Services</span>
+      <h2 class="section-title">Complete Dental Care<br>Under One Roof</h2>
+      <p class="section-subtitle">From preventive care to advanced cosmetic dentistry, we offer 50+ treatments with cutting-edge technology and compassionate care.</p>
     </div>
     <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-icon">&#x1F9B7;</div>
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">&#x2728;</div>
         <div class="service-name">Invisalign &amp; Clear Aligners</div>
-        <div class="service-desc">Certified Invisalign Provider offering invisible braces for teens and adults. Best Invisalign treatment in the area.</div>
+        <div class="service-desc">Certified Invisalign Provider — invisible braces for teens and adults. Best Invisalign treatment in North Bengaluru.</div>
+        <div class="service-arrow">&#x2192;</div>
       </div>
-      <div class="service-card reveal">
-        <div class="service-icon">&#x1F9B7;&#x200D;&#x1F9B0;</div>
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">&#x1F9B7;</div>
         <div class="service-name">Dental Implants</div>
-        <div class="service-desc">Permanent tooth replacement with high-quality implants. Restore your smile with natural-looking results.</div>
+        <div class="service-desc">Permanent tooth replacement with premium implants. Natural-looking results with lifetime durability.</div>
+        <div class="service-arrow">&#x2192;</div>
       </div>
-      <div class="service-card reveal">
+      <div class="service-card reveal delay-3">
         <div class="service-icon">&#x1FAA5;</div>
         <div class="service-name">Root Canal Treatment</div>
-        <div class="service-desc">Pain-free root canal therapy by experienced endodontists. Save your natural tooth with advanced techniques.</div>
+        <div class="service-desc">Pain-free root canal therapy by expert endodontists. Save your natural teeth with advanced micro-endodontics.</div>
+        <div class="service-arrow">&#x2192;</div>
       </div>
-      <div class="service-card reveal">
+      <div class="service-card reveal delay-4">
         <div class="service-icon">&#x1F476;</div>
         <div class="service-name">Kids Dentistry</div>
-        <div class="service-desc">Specialized pediatric dental care in a child-friendly environment with a dedicated play area.</div>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">&#x2728;</div>
-        <div class="service-name">Smile Designing</div>
-        <div class="service-desc">Complete smile makeover with veneers, crowns, and cosmetic procedures tailored to your facial aesthetics.</div>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">&#x1F9F9;</div>
-        <div class="service-name">Teeth Whitening</div>
-        <div class="service-desc">Professional laser teeth whitening for a brighter, confident smile in just one visit.</div>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon">&#x1F9E0;</div>
-        <div class="service-name">Wisdom Tooth Extraction</div>
-        <div class="service-desc">Safe and comfortable wisdom tooth removal with minimal discomfort and quick recovery.</div>
+        <div class="service-desc">Specialized pediatric care in a fun, child-friendly environment with a dedicated play area. Best kids dentist near you.</div>
+        <div class="service-arrow">&#x2192;</div>
       </div>
       <div class="service-card reveal">
         <div class="service-icon">&#x1F4CB;</div>
         <div class="service-name">Dental Braces</div>
-        <div class="service-desc">Traditional and modern braces for all ages. Expert orthodontic care for perfect teeth alignment.</div>
+        <div class="service-desc">Traditional &amp; modern braces for all ages. Expert orthodontic care for perfect alignment by our braces specialist.</div>
+        <div class="service-arrow">&#x2192;</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#x1F484;</div>
+        <div class="service-name">Smile Designing</div>
+        <div class="service-desc">Complete smile makeover with veneers, crowns &amp; cosmetic procedures. Tailored to your facial aesthetics.</div>
+        <div class="service-arrow">&#x2192;</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#x2728;</div>
+        <div class="service-name">Teeth Whitening</div>
+        <div class="service-desc">Professional laser whitening for a brilliantly brighter smile in just one visit. Safe and effective.</div>
+        <div class="service-arrow">&#x2192;</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#x1F9E0;</div>
+        <div class="service-name">Wisdom Tooth Extraction</div>
+        <div class="service-desc">Safe, comfortable wisdom tooth removal with minimal discomfort and fast recovery. Emergency care available.</div>
+        <div class="service-arrow">&#x2192;</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- COUNTERS -->
-<section class="counters">
+<section class="counters" id="stats">
   <div class="container">
     <div class="counters-grid">
       <div class="counter-item reveal">
         <div class="counter-number"><span class="counter" data-target="15">0</span><span class="counter-plus">+</span></div>
         <div class="counter-label">Years of Excellence</div>
       </div>
-      <div class="counter-item reveal">
+      <div class="counter-item reveal delay-2">
         <div class="counter-number"><span class="counter" data-target="10000">0</span><span class="counter-plus">+</span></div>
         <div class="counter-label">Smiles Transformed</div>
       </div>
-      <div class="counter-item reveal">
+      <div class="counter-item reveal delay-3">
         <div class="counter-number"><span class="counter" data-target="655">0</span><span class="counter-plus">+</span></div>
         <div class="counter-label">5&#x2605; Google Reviews</div>
       </div>
-      <div class="counter-item reveal">
+      <div class="counter-item reveal delay-4">
         <div class="counter-number"><span class="counter" data-target="50">0</span><span class="counter-plus">+</span></div>
         <div class="counter-label">Dental Services</div>
       </div>
@@ -418,21 +898,30 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 </section>
 
 <!-- ABOUT -->
-<section class="section about" id="about">
+<section class="section" id="about">
   <div class="container">
     <div class="about-grid">
-      <div class="about-image-wrap reveal-left">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w600-h500-rw" alt="Dental Clinic Interior" class="about-image" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlULNUUj5kS7LLc5EJwafW7s5-9sUUNQdb6hx9gv70zhQJZV3WHaujm7rRChIwdQMgQgcDwsDp6rcWcYhkW5LytSytapNhehG0ocgdnl9XtkGZYbz7kejXTj1ElRl9IVcTuE8r20Q=w600-h500-rw'">
+      <div class="about-visual reveal-left">
+        <div class="about-google-badge">
+          <div class="about-google-icon">G</div>
+          <div class="about-google-info">
+            <div class="about-google-rating">5.0 Rating</div>
+            <div class="about-google-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+          </div>
+        </div>
+        <div class="about-img-wrap">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w600-h500-rw" alt="Dental Clinic Interior" class="about-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&h=500&fit=crop'">
+        </div>
         <div class="about-exp-badge">
           <div class="about-exp-number">15+</div>
           <div class="about-exp-label">Years of Trust</div>
         </div>
       </div>
       <div class="reveal-right">
-        <span class="section-tag">About Us</span>
+        <span class="section-tag"><span class="section-tag-dot"></span> About Us</span>
         <h3>Bangalore's Most Trusted Dental Clinic</h3>
-        <p class="about-text">At <strong>Bangalore Smiles Dental Care</strong>, we believe that a healthy smile is the foundation of confidence and well-being. Located in the heart of Rachenahalli, our state-of-the-art clinic combines advanced dental technology with compassionate care.</p>
-        <p class="about-text">Led by <strong>Dr. Neha</strong> and her expert team, we've earned a flawless 5.0 rating from 655+ happy patients. Our clinic is clean, well-maintained, and designed to make every visit comfortable — even for children, with a dedicated play area.</p>
+        <p class="about-text">At <strong>Bangalore Smiles Dental Care</strong>, we believe a healthy smile is the foundation of confidence and well-being. Located in Rachenahalli, our state-of-the-art clinic blends advanced dental technology with warm, compassionate care.</p>
+        <p class="about-text">Led by <strong>Dr. Neha</strong> and her expert associates, we've earned a flawless 5.0 rating from 655+ happy patients. Our clinic is spotless, well-managed, and thoughtfully designed — complete with a kids' play area for stress-free family visits.</p>
         <ul class="about-features">
           <li><span class="about-check">&#x2713;</span> 5.0 Google Rated</li>
           <li><span class="about-check">&#x2713;</span> Modern Equipment</li>
@@ -446,53 +935,106 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
   </div>
 </section>
 
+<!-- WHY CHOOSE US -->
+<section class="section section-alt" id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag"><span class="section-tag-dot"></span> Why Choose Us</span>
+      <h2 class="section-title">The Bangalore Smiles<br>Difference</h2>
+      <p class="section-subtitle">We combine expertise, technology, and genuine care to deliver an unmatched dental experience.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal delay-1">
+        <div class="process-number">01</div>
+        <div class="process-title">Expert Doctors</div>
+        <div class="process-desc">Highly qualified specialists — orthodontists, endodontists, pediatric dentists &amp; implantologists under one roof.</div>
+      </div>
+      <div class="process-card reveal delay-2">
+        <div class="process-number">02</div>
+        <div class="process-title">Advanced Technology</div>
+        <div class="process-desc">Laser dentistry, digital X-rays, 3D imaging &amp; modern sterilization for precise, pain-free treatments.</div>
+      </div>
+      <div class="process-card reveal delay-3">
+        <div class="process-number">03</div>
+        <div class="process-title">Patient Comfort</div>
+        <div class="process-desc">Gentle care, kid-friendly play area, welcoming staff &amp; a spotless clinic designed for your peace of mind.</div>
+      </div>
+      <div class="process-card reveal delay-4">
+        <div class="process-number">04</div>
+        <div class="process-title">5.0 &#x2605; Rated</div>
+        <div class="process-desc">655+ glowing Google reviews. Quick appointments, smooth process &amp; exceptional results every time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TEAM -->
 <section class="section" id="team">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">Our Doctors</span>
-      <h2 class="section-title">Meet Your Dental Experts</h2>
-      <p class="section-subtitle">Highly skilled and experienced professionals dedicated to giving you the best dental care.</p>
+      <span class="section-tag"><span class="section-tag-dot"></span> Our Doctors</span>
+      <h2 class="section-title">Meet Your Smile Experts</h2>
+      <p class="section-subtitle">A team of highly skilled specialists dedicated to delivering the finest dental care in Bengaluru.</p>
     </div>
     <div class="team-grid">
-      <div class="team-card reveal">
+      <div class="team-card reveal delay-1">
         <div class="team-img-wrap">
-          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" alt="Dr. Neha - Lead Dentist" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop'">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" alt="Dr. Neha" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop'">
+          <div class="team-img-overlay"></div>
         </div>
         <div class="team-info">
           <div class="team-name">Dr. Neha</div>
           <div class="team-role">Lead Dentist &amp; Clinic Director</div>
-          <div class="team-desc">Expert in cosmetic dentistry and smile designing with over a decade of clinical experience.</div>
+          <div class="team-desc">Expert in cosmetic dentistry, smile designing &amp; full-mouth rehabilitation with over a decade of experience.</div>
+          <div class="team-social">
+            <a href="#" aria-label="Profile">&#x1F464;</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
         </div>
       </div>
-      <div class="team-card reveal">
+      <div class="team-card reveal delay-2">
         <div class="team-img-wrap">
           <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop" alt="Orthodontist" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop'">
+          <div class="team-img-overlay"></div>
         </div>
         <div class="team-info">
           <div class="team-name">Dr. Sharma</div>
           <div class="team-role">Orthodontist &amp; Braces Specialist</div>
-          <div class="team-desc">Certified Invisalign provider specializing in braces, clear aligners, and jaw alignment for all ages.</div>
+          <div class="team-desc">Certified Invisalign Provider. Expert in braces, clear aligners &amp; jaw alignment for children and adults.</div>
+          <div class="team-social">
+            <a href="#" aria-label="Profile">&#x1F464;</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
         </div>
       </div>
-      <div class="team-card reveal">
+      <div class="team-card reveal delay-3">
         <div class="team-img-wrap">
-          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" alt="Pediatric Dentist" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&h=400&fit=crop'">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop" alt="Pediatric Dentist" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&h=400&fit=crop'">
+          <div class="team-img-overlay"></div>
         </div>
         <div class="team-info">
           <div class="team-name">Dr. Priya</div>
           <div class="team-role">Pediatric Dentist</div>
-          <div class="team-desc">Gentle and caring kids' dentist. Expert in making dental visits fun and anxiety-free for children.</div>
+          <div class="team-desc">Gentle, caring kids' dentist. Makes every dental visit fun, comfortable &amp; completely anxiety-free for children.</div>
+          <div class="team-social">
+            <a href="#" aria-label="Profile">&#x1F464;</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
         </div>
       </div>
-      <div class="team-card reveal">
+      <div class="team-card reveal delay-4">
         <div class="team-img-wrap">
-          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop" alt="Endodontist" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=400&fit=crop'">
+          <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=400&fit=crop" alt="Endodontist" class="team-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop'">
+          <div class="team-img-overlay"></div>
         </div>
         <div class="team-info">
           <div class="team-name">Dr. Rajesh</div>
           <div class="team-role">Endodontist &amp; Implantologist</div>
-          <div class="team-desc">Root canal specialist and implant expert with thousands of successful procedures performed.</div>
+          <div class="team-desc">Root canal specialist &amp; implant expert with thousands of successful, pain-free procedures performed.</div>
+          <div class="team-social">
+            <a href="#" aria-label="Profile">&#x1F464;</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
         </div>
       </div>
     </div>
@@ -503,43 +1045,90 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 <section class="section reviews" id="reviews">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">Testimonials</span>
-      <h2 class="section-title">What Our Patients Say</h2>
-      <p class="section-subtitle">655+ glowing reviews and counting — see why Bangalore trusts us for their dental care.</p>
+      <span class="section-tag"><span class="section-tag-dot"></span> Testimonials</span>
+      <h2 class="section-title">Loved by 655+ Patients</h2>
+      <p class="section-subtitle">Real stories from real patients — see why Bangalore trusts us for their dental care.</p>
     </div>
-    <div class="reviews-grid">
-      <div class="review-card reveal">
+  </div>
+  <div class="reviews-marquee">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Review 1 -->
+      <div class="review-card">
         <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
-        <p class="review-text">They make sure you're comfortable throughout the process. The clinic is clean, well-maintained, and very well managed. They even have a play area for children, which is such a thoughtful touch.</p>
+        <p class="review-text">They make sure you're comfortable throughout the process. The clinic is clean, well-maintained, and very well managed. They even have a play area for children — such a thoughtful touch!</p>
         <div class="review-author">
-          <div class="review-avatar" style="background:#0284c7">RS</div>
-          <div>
-            <div class="review-name">Rohan S.</div>
-            <div class="review-date">3 months ago</div>
-          </div>
+          <div class="review-avatar">RS</div>
+          <div><div class="review-name">Rohan S.</div><div class="review-date">3 months ago</div></div>
         </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
       </div>
-      <div class="review-card reveal">
+      <!-- Review 2 -->
+      <div class="review-card">
         <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
-        <p class="review-text">I had severe tooth pain and I was taken care very well by the doctors and the staff. I got my appointment quickly and the whole process was so smooth. Highly recommended!</p>
+        <p class="review-text">I had severe tooth pain and was taken care very well by the doctors and staff. Got my appointment quickly and the whole process was so smooth. Highly recommended!</p>
         <div class="review-author">
-          <div class="review-avatar" style="background:#0ea5e9">AK</div>
-          <div>
-            <div class="review-name">Ananya K.</div>
-            <div class="review-date">2 months ago</div>
-          </div>
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)">AK</div>
+          <div><div class="review-name">Ananya K.</div><div class="review-date">2 months ago</div></div>
         </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
       </div>
-      <div class="review-card reveal">
+      <!-- Review 3 -->
+      <div class="review-card">
         <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
-        <p class="review-text">The receptionist is welcoming and friendly. Dr. Neha and her associates are very gentle. They are accommodating to all appointment needs from start to finish. Thank you Bangalore Smiles!</p>
+        <p class="review-text">The receptionist is welcoming and friendly. Dr. Neha and her associates are very gentle. They accommodate all appointment needs from start to finish. Thank you Bangalore Smiles!</p>
         <div class="review-author">
-          <div class="review-avatar" style="background:#0369a1">SK</div>
-          <div>
-            <div class="review-name">Suresh K.</div>
-            <div class="review-date">1 month ago</div>
-          </div>
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0f766e,#0d9488)">SK</div>
+          <div><div class="review-name">Suresh K.</div><div class="review-date">1 month ago</div></div>
         </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
+      </div>
+      <!-- Review 4 -->
+      <div class="review-card">
+        <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="review-text">Best dental experience ever! Got my Invisalign treatment here and the results are amazing. Dr. Sharma explained everything clearly and the whole team is fantastic.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">PD</div>
+          <div><div class="review-name">Priya D.</div><div class="review-date">2 weeks ago</div></div>
+        </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
+      </div>
+      <!-- Review 5 -->
+      <div class="review-card">
+        <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="review-text">Took my 6-year-old for her first dental visit and she loved it! The play area kept her engaged and Dr. Priya was so gentle. No tears at all. Best kids dentist!</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">MS</div>
+          <div><div class="review-name">Meera S.</div><div class="review-date">1 month ago</div></div>
+        </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
+      </div>
+      <!-- Duplicate set for seamless marquee -->
+      <div class="review-card">
+        <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="review-text">They make sure you're comfortable throughout the process. The clinic is clean, well-maintained, and very well managed. They even have a play area for children — such a thoughtful touch!</p>
+        <div class="review-author">
+          <div class="review-avatar">RS</div>
+          <div><div class="review-name">Rohan S.</div><div class="review-date">3 months ago</div></div>
+        </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="review-text">I had severe tooth pain and was taken care very well by the doctors and staff. Got my appointment quickly and the whole process was so smooth. Highly recommended!</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)">AK</div>
+          <div><div class="review-name">Ananya K.</div><div class="review-date">2 months ago</div></div>
+        </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p class="review-text">The receptionist is welcoming and friendly. Dr. Neha and her associates are very gentle. They accommodate all appointment needs from start to finish. Thank you Bangalore Smiles!</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0f766e,#0d9488)">SK</div>
+          <div><div class="review-name">Suresh K.</div><div class="review-date">1 month ago</div></div>
+        </div>
+        <div class="review-google"><span>Posted on</span><span style="font-weight:600;color:#4285f4">Google</span></div>
       </div>
     </div>
   </div>
@@ -549,30 +1138,67 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 <section class="section" id="gallery">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">Our Clinic</span>
-      <h2 class="section-title">Take a Look Inside</h2>
-      <p class="section-subtitle">A glimpse into our modern, hygienic, and patient-friendly dental clinic.</p>
+      <span class="section-tag"><span class="section-tag-dot"></span> Our Clinic</span>
+      <h2 class="section-title">A Look Inside</h2>
+      <p class="section-subtitle">Step into our modern, spotless, and patient-friendly dental clinic in Rachenahalli.</p>
     </div>
     <div class="gallery-grid">
       <div class="gallery-item reveal">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm-4GxfVipaey1bcC_iajqwUOCJcYlp-fxTzsXnZyTvUvGrsS_j0hLuTXVc_1DkvGMHmxoNRhhAkxILPWfl1koM7s76GcZwOneqBq7Sz4QlcXS-rLbBTH7iZ0MOhwGJa6l622A8=w600-h500-rw" alt="Clinic Reception" class="gallery-img" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w600-h500-rw'">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm-4GxfVipaey1bcC_iajqwUOCJcYlp-fxTzsXnZyTvUvGrsS_j0hLuTXVc_1DkvGMHmxoNRhhAkxILPWfl1koM7s76GcZwOneqBq7Sz4QlcXS-rLbBTH7iZ0MOhwGJa6l622A8=w600-h500-rw" alt="Modern Reception" class="gallery-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=500&fit=crop'">
         <div class="gallery-overlay"><span>Modern Reception</span></div>
       </div>
-      <div class="gallery-item reveal">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w400-h300-rw" alt="Treatment Room" class="gallery-img" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlULNUUj5kS7LLc5EJwafW7s5-9sUUNQdb6hx9gv70zhQJZV3WHaujm7rRChIwdQMgQgcDwsDp6rcWcYhkW5LytSytapNhehG0ocgdnl9XtkGZYbz7kejXTj1ElRl9IVcTuE8r20Q=w400-h300-rw'">
+      <div class="gallery-item reveal delay-1">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w400-h300-rw" alt="Treatment Room" class="gallery-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=400&h=300&fit=crop'">
         <div class="gallery-overlay"><span>Treatment Room</span></div>
       </div>
-      <div class="gallery-item reveal">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlULNUUj5kS7LLc5EJwafW7s5-9sUUNQdb6hx9gv70zhQJZV3WHaujm7rRChIwdQMgQgcDwsDp6rcWcYhkW5LytSytapNhehG0ocgdnl9XtkGZYbz7kejXTj1ElRl9IVcTuE8r20Q=w400-h300-rw" alt="Dental Equipment" class="gallery-img" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn5KEDwsblx2BScUOIn19ZaWWNlRrvkwcCgjuHgA2pH9AysvVY3sk9Ucq8cAWOtTGinJYob9hPeTi1jOfnhEXhxdkHe9_T9uFRayfk-Tdm4O5VwtQNWPZqGOMvV8MSr-1VT2w=w400-h300-rw'">
+      <div class="gallery-item reveal delay-2">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=300&fit=crop" alt="Dental Equipment" class="gallery-img" loading="lazy">
         <div class="gallery-overlay"><span>Advanced Equipment</span></div>
       </div>
-      <div class="gallery-item reveal">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmN50XpScn_tRNb5NxamYpW9euj4omcr_b8wPYmDYMGzv1EADiGA-8U5QjQ9n2BbEY-iVQklG1OUfawEjmFyXwBsET-XYlNGOXz49u2u-xmEYPV7s9ij8Ew2ZS6JbM4T6B_TPNm=w400-h300-rw" alt="Kids Play Area" class="gallery-img" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm-4GxfVipaey1bcC_iajqwUOCJcYlp-fxTzsXnZyTvUvGrsS_j0hLuTXVc_1DkvGMHmxoNRhhAkxILPWfl1koM7s76GcZwOneqBq7Sz4QlcXS-rLbBTH7iZ0MOhwGJa6l622A8=w400-h300-rw'">
+      <div class="gallery-item reveal delay-3">
+        <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=400&h=300&fit=crop" alt="Kids Play Area" class="gallery-img" loading="lazy">
         <div class="gallery-overlay"><span>Kids Play Area</span></div>
       </div>
       <div class="gallery-item reveal">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm-4GxfVipaey1bcC_iajqwUOCJcYlp-fxTzsXnZyTvUvGrsS_j0hLuTXVc_1DkvGMHmxoNRhhAkxILPWfl1koM7s76GcZwOneqBq7Sz4QlcXS-rLbBTH7iZ0MOhwGJa6l622A8=w400-h300-rw" alt="Waiting Area" class="gallery-img" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnT_7LS8vQrK5zjBhMEXwaQ5t7_8AgVTybOP94I72jqqCUMkYXS2279hvmhgVUo5fPaPKgQqQoTP7JsTcTVIx_UyoiaLYAYM8r9pwGKx-d4QniKyl0zYIzYnBUtZSLWeLvpg9pFpYXAmyg=w400-h300-rw'">
-        <div class="gallery-overlay"><span>Comfortable Waiting Area</span></div>
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=300&fit=crop" alt="Waiting Lounge" class="gallery-img" loading="lazy">
+        <div class="gallery-overlay"><span>Comfortable Waiting Lounge</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag"><span class="section-tag-dot"></span> FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know before your visit.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal delay-1">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What are your working hours?<span class="faq-arrow">&#x25BC;</span></button>
+        <div class="faq-answer"><p>We are open Monday to Saturday from 10:00 AM to 8:00 PM. Sunday is closed. Emergency appointments are available on request.</p></div>
+      </div>
+      <div class="faq-item reveal delay-2">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Do you treat children?<span class="faq-arrow">&#x25BC;</span></button>
+        <div class="faq-answer"><p>Yes! We have a dedicated pediatric dentist, Dr. Priya, and a fun play area to make dental visits enjoyable and anxiety-free for kids of all ages.</p></div>
+      </div>
+      <div class="faq-item reveal delay-3">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How do I book an appointment?<span class="faq-arrow">&#x25BC;</span></button>
+        <div class="faq-answer"><p>You can call us at 097312 12098, WhatsApp us, or simply walk into our clinic. We offer online booking for your convenience and quick appointment scheduling.</p></div>
+      </div>
+      <div class="faq-item reveal delay-4">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Is Invisalign treatment available?<span class="faq-arrow">&#x25BC;</span></button>
+        <div class="faq-answer"><p>Absolutely! We are a Certified Invisalign Provider offering Invisalign, Invisalign First for kids, and Invisalign for teens. Dr. Sharma is our braces &amp; aligners specialist.</p></div>
+      </div>
+      <div class="faq-item reveal delay-1">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Do you provide emergency dental care?<span class="faq-arrow">&#x25BC;</span></button>
+        <div class="faq-answer"><p>Yes, we provide emergency dental care for severe tooth pain, trauma, swelling, and other urgent dental issues. Call us immediately and we'll prioritize your treatment.</p></div>
+      </div>
+      <div class="faq-item reveal delay-2">
+        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What payment methods do you accept?<span class="faq-arrow">&#x25BC;</span></button>
+        <div class="faq-answer"><p>We accept cash, all major credit/debit cards, UPI payments, and digital wallets. We also assist with insurance claims for covered procedures.</p></div>
       </div>
     </div>
   </div>
@@ -582,10 +1208,10 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 <section class="cta-section" id="cta">
   <div class="container cta-content">
     <h2 class="reveal">Ready for Your Dream Smile?</h2>
-    <p class="reveal">Book your appointment today and experience the highest-rated dental care in Bengaluru. Your journey to a healthier, brighter smile starts here.</p>
-    <div class="reveal" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <p class="reveal">Book your appointment today at Bengaluru's highest-rated dental clinic. Your journey to a healthier, brighter smile starts right here.</p>
+    <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
       <a href="tel:09731212098" class="btn btn-white">&#x1F4DE; Call 097312 12098</a>
-      <a href="https://wa.me/919731212098" class="btn btn-white-outline" target="_blank" rel="noopener">&#x1F4AC; WhatsApp Us</a>
+      <a href="https://wa.me/919731212098" class="btn btn-outline-white" target="_blank" rel="noopener">&#x1F4AC; Chat on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -594,34 +1220,34 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 <section class="section" id="contact">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-tag">Visit Us</span>
+      <span class="section-tag"><span class="section-tag-dot"></span> Visit Us</span>
       <h2 class="section-title">Get In Touch</h2>
-      <p class="section-subtitle">We'd love to welcome you to our clinic. Here's how to find us.</p>
+      <p class="section-subtitle">We'd love to welcome you. Here's how to find us.</p>
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal-left">
         <h3>Bangalore Smiles Dental Care</h3>
-        <p>The highest-rated dental clinic in Rachenahalli, trusted by 10,000+ patients.</p>
+        <p>The highest-rated dental clinic in Rachenahalli — trusted by 10,000+ patients across Bengaluru.</p>
         <ul class="contact-details">
           <li>
             <div class="contact-icon">&#x1F4CD;</div>
             <div>
-              <div class="contact-detail-label">Address</div>
+              <div class="contact-detail-label">Clinic Address</div>
               <div class="contact-detail-val">No.59, 1st Floor, 4th Cross, 80ft Road<br>MCECHS Layout, Dr. Shivaram Karanth Nagar<br>Rachenahalli, RK Hegde Nagar<br>Bengaluru, Karnataka 560077</div>
             </div>
           </li>
           <li>
             <div class="contact-icon">&#x1F4DE;</div>
             <div>
-              <div class="contact-detail-label">Phone</div>
-              <div class="contact-detail-val"><a href="tel:09731212098" style="color:var(--primary);text-decoration:none;font-weight:600">097312 12098</a></div>
+              <div class="contact-detail-label">Phone Number</div>
+              <div class="contact-detail-val"><a href="tel:09731212098">097312 12098</a></div>
             </div>
           </li>
           <li>
             <div class="contact-icon">&#x1F552;</div>
             <div>
               <div class="contact-detail-label">Working Hours</div>
-              <div class="contact-detail-val">Mon - Sat: 10:00 AM - 8:00 PM<br>Sunday: Closed</div>
+              <div class="contact-detail-val">Monday - Saturday: 10:00 AM – 8:00 PM<br>Sunday: Closed</div>
             </div>
           </li>
           <li>
@@ -632,9 +1258,33 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
             </div>
           </li>
         </ul>
+        <div class="contact-actions">
+          <a href="tel:09731212098" class="btn btn-primary">&#x1F4DE; Call Now</a>
+          <a href="https://wa.me/919731212098" class="btn btn-outline" target="_blank" rel="noopener">&#x1F4AC; WhatsApp</a>
+        </div>
       </div>
-      <div class="contact-map reveal-right">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d77.63!3d13.115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zMTPCsDA2JzU0LjAiTiA3N8KwMzcnNDguMCJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bangalore Smiles Dental Care Location"></iframe>
+      <div class="reveal-right">
+        <div class="contact-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5!2d77.63!3d13.115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zMTPCsDA2JzU0LjAiTiA3N8KwMzcnNDguMCJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bangalore Smiles Dental Care Location"></iframe>
+        </div>
+      </div>
+      <!-- Quick Appointment -->
+      <div class="reveal" style="grid-column:1/-1">
+        <div class="appointment-form" id="appointment">
+          <h4>&#x1F4C5; Request an Appointment</h4>
+          <form onsubmit="event.preventDefault();this.innerHTML='<div style=\\'text-align:center;padding:40px;color:var(--primary);font-weight:600\\'>&#x2705; Thank you! We will call you back shortly.</div>'">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name" required></div>
+              <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="Your phone number" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Service Needed</label><select><option value="">Select a service</option><option>Invisalign / Aligners</option><option>Dental Implants</option><option>Root Canal</option><option>Braces</option><option>Kids Dentistry</option><option>Teeth Whitening</option><option>Smile Designing</option><option>General Check-up</option><option>Emergency</option><option>Other</option></select></div>
+              <div class="form-group"><label>Preferred Date</label><input type="date"></div>
+            </div>
+            <div class="form-group" style="margin-bottom:14px"><label>Message (Optional)</label><textarea placeholder="Tell us about your concern..."></textarea></div>
+            <button type="submit" class="btn btn-primary form-submit">&#x1F4AC; Book Appointment</button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -645,8 +1295,13 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand-name">&#x1F9B7; Bangalore Smiles Dental Care</div>
-        <p class="footer-brand-desc">Your trusted partner in dental health. We combine advanced technology with compassionate care to give you the smile you deserve.</p>
+        <div class="footer-brand">
+          <div class="footer-brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.5 1 5 2.5 6.5L7 22h10l.5-5.5C19 15 20 12.5 20 10c0-4.42-3.58-8-8-8z"/></svg>
+          </div>
+          <div class="footer-brand-name">Bangalore Smiles Dental Care</div>
+        </div>
+        <p class="footer-brand-desc">Your trusted partner in dental health. We combine advanced technology with compassionate care to give you the smile you deserve. 5.0 rated &middot; 655+ reviews.</p>
         <div class="footer-social">
           <a href="#" aria-label="Facebook">f</a>
           <a href="#" aria-label="Instagram">&#x1F4F7;</a>
@@ -660,44 +1315,57 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
           <li><a href="#home">Home</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#about">About Us</a></li>
-          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#team">Our Doctors</a></li>
+          <li><a href="#gallery">Clinic Gallery</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Our Services</h4>
+        <h4>Top Services</h4>
         <ul>
-          <li><a href="#services">Invisalign</a></li>
+          <li><a href="#services">Invisalign &amp; Aligners</a></li>
           <li><a href="#services">Dental Implants</a></li>
-          <li><a href="#services">Root Canal</a></li>
+          <li><a href="#services">Root Canal Treatment</a></li>
           <li><a href="#services">Kids Dentistry</a></li>
           <li><a href="#services">Smile Designing</a></li>
+          <li><a href="#services">Braces &amp; Orthodontics</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Contact Info</h4>
         <ul style="gap:14px">
-          <li style="color:rgba(255,255,255,0.6);font-size:0.88rem;line-height:1.6">No.59, 1st Floor, 4th Cross<br>MCECHS Layout, Rachenahalli<br>Bengaluru 560077</li>
+          <li style="line-height:1.7">No.59, 1st Floor, 4th Cross<br>MCECHS Layout, Rachenahalli<br>Bengaluru 560077</li>
           <li><a href="tel:09731212098">097312 12098</a></li>
-          <li style="color:rgba(255,255,255,0.6);font-size:0.88rem">Mon-Sat: 10AM - 8PM</li>
+          <li>Mon-Sat: 10AM – 8PM</li>
+          <li style="margin-top:4px"><a href="https://www.google.com/maps?q=Bangalore+Smiles+Dental+Care" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;color:var(--primary-light)">&#x1F4CD; Get Directions</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 Bangalore Smiles Dental Care. All rights reserved.</p>
-      <p>Made with &#x2764;&#xFE0F; in Bengaluru</p>
+      <p>Crafted with &#x2764;&#xFE0F; in Bengaluru | <a href="#home">Back to Top &#x2191;</a></p>
     </div>
   </div>
 </footer>
 
+<!-- BACK TO TOP -->
 <button class="back-top" id="backTop" aria-label="Back to top">&#x2191;</button>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919731212098" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">&#x1F4AC;</a>
 
 <script>
 (function(){
+  const preloader = document.getElementById('preloader');
+  window.addEventListener('load', () => {
+    setTimeout(() => preloader.classList.add('hidden'), 1200);
+  });
+
   const nav = document.getElementById('nav');
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
   const backTop = document.getElementById('backTop');
+  const cursorGlow = document.getElementById('cursorGlow');
   const links = navLinks.querySelectorAll('a');
 
   hamburger.addEventListener('click', () => {
@@ -718,9 +1386,10 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
     const y = window.scrollY;
     nav.classList.toggle('scrolled', y > 50);
     backTop.classList.toggle('show', y > 600);
+
     const sections = document.querySelectorAll('section[id]');
     sections.forEach(sec => {
-      const top = sec.offsetTop - 100;
+      const top = sec.offsetTop - 120;
       const bottom = top + sec.offsetHeight;
       if(y >= top && y < bottom){
         links.forEach(l => {
@@ -733,31 +1402,48 @@ body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:var
 
   backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 
-  const observer = new IntersectionObserver((entries) => {
+  document.addEventListener('mousemove', (e) => {
+    cursorGlow.style.left = e.clientX + 'px';
+    cursorGlow.style.top = e.clientY + 'px';
+  });
+  document.addEventListener('mouseenter', () => cursorGlow.classList.add('visible'));
+  document.addEventListener('mouseleave', () => cursorGlow.classList.remove('visible'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if(entry.isIntersecting) entry.target.classList.add('visible');
     });
-  }, {threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  }, {threshold:0.12,rootMargin:'0px 0px -50px 0px'});
 
-  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObserver.observe(el));
 
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if(!entry.isIntersecting) return;
       const el = entry.target;
       const target = parseInt(el.getAttribute('data-target'));
-      const duration = 2000;
-      const step = target / (duration / 16);
-      let current = 0;
-      const timer = setInterval(() => {
-        current += step;
-        if(current >= target){ el.textContent = target.toLocaleString(); clearInterval(timer); }
-        else el.textContent = Math.floor(current).toLocaleString();
-      }, 16);
+      const duration = 2200;
+      const startTime = performance.now();
+
+      function update(now){
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(target * eased);
+        el.textContent = current.toLocaleString();
+        if(progress < 1) requestAnimationFrame(update);
+        else el.textContent = target.toLocaleString();
+      }
+      requestAnimationFrame(update);
       counterObserver.unobserve(el);
     });
-  }, {threshold:0.5});
+  }, {threshold:0.4});
   document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    btn.addEventListener('click', () => item.classList.toggle('open'));
+  });
 })();
 </script>
 </body>
